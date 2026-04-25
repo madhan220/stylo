@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stylo — Personal Styling Agent</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0b1f3a;
+      --navy2:   #112240;
+      --teal:    #0d7377;
+      --teal2:   #14a085;
+      --gold:    #c9a84c;
+      --gold2:   #e8c96d;
+      --cream:   #f5f0e8;
+      --text:    #e8edf5;
+      --muted:   #8a9bb5;
+      --border:  rgba(255,255,255,0.08);
+      --card-bg: #112240;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      min-height: 100vh;
+      color: var(--text);
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(90deg, #0b1f3a 0%, #0d3b5e 100%);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 1rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+    }
+    .header-logo {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--teal), var(--gold));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }    .header-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .header-text p { font-size: 0.7rem; color: var(--muted); margin-top: 1px; }
+    .header-badge {
+      position: absolute; right: 2.5rem;
+      font-size: 0.7rem; font-weight: 500;
+      color: var(--teal2);
+      background: rgba(13,115,119,0.15);
+      border: 1px solid rgba(13,115,119,0.3);
+      padding: 0.25rem 0.75rem; border-radius: 20px;
+    }
+
+    /* ── Trust bar ── */
+    .trust-bar {
+      background: rgba(201,168,76,0.07);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      padding: 0.55rem 2.5rem;
+      display: flex; gap: 2rem; align-items: center;
+    }
+    .trust-item { font-size: 0.72rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; }
+    .trust-item span:first-child { color: var(--gold); }
+
+    /* ── Layout ── */
+    .page { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 1.8rem;
+      align-items: start;
+      min-height: calc(100vh - 120px);
+    }
+    .results-panel { min-width: 0; }
+
+    /* ── Form Panel ── */
+    .form-panel {
+      background: var(--card-bg);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 16px;
+      padding: 1.6rem;
+      position: sticky; top: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--gold2); margin-bottom: 1.4rem;
+    }
+    .section-label {
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 1.2px;
+      text-transform: uppercase; color: var(--teal2);
+      margin: 1.1rem 0 0.7rem;
+    }
+    .field { margin-bottom: 0.85rem; }
+    label {
+      display: block; font-size: 0.72rem; font-weight: 500;
+      color: var(--muted); margin-bottom: 0.3rem;
+    }
+    select, input {
+      width: 100%; padding: 0.58rem 0.85rem;
+      border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04); color: var(--text);
+      font-size: 0.87rem; font-family: inherit; outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    select:focus, input:focus {
+      border-color: var(--teal); background: rgba(13,115,119,0.08);
+    }
+    select option { background: var(--navy2); }
+
+    .divider { height: 1px; background: var(--border); margin: 1rem 0; }
+
+    .submit-btn {
+      width: 100%; padding: 0.82rem; border: none; border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal2) 100%);
+      color: #fff; font-size: 0.92rem; font-weight: 600;
+      font-family: inherit; cursor: pointer; margin-top: 0.6rem;
+      transition: opacity 0.2s, transform 0.1s;
+      box-shadow: 0 4px 16px rgba(13,115,119,0.4);
+      position: relative; overflow: hidden;
+    }
+    .submit-btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    }
+    .submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .submit-btn:active { transform: scale(0.98); }
+    .submit-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    /* ── Results ── */
+    .results-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.2rem;
+    }
+    .results-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--gold2);
+    }
+
+    .placeholder {
+      background: var(--card-bg);
+      border: 1px dashed rgba(201,168,76,0.2);
+      border-radius: 16px; padding: 3.5rem 2rem;
+      text-align: center;
+    }
+    .placeholder .ph-icon { font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.4; }
+    .placeholder p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── Outfit Card ── */
+    .outfit-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 16px; margin-bottom: 1.2rem;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+      transition: border-color 0.25s, transform 0.2s;
+    }
+    .outfit-card:hover {
+      border-color: rgba(201,168,76,0.35);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 0.9rem 1.3rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+    }
+    .badge {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.8px;
+      text-transform: uppercase; padding: 0.22rem 0.7rem; border-radius: 20px;
+    }
+    .badge-0 { background: rgba(201,168,76,0.15); color: var(--gold2); border: 1px solid rgba(201,168,76,0.25); }
+    .badge-1 { background: rgba(13,115,119,0.15); color: var(--teal2); border: 1px solid rgba(13,115,119,0.25); }
+    .badge-2 { background: rgba(99,179,237,0.12); color: #63b3ed;      border: 1px solid rgba(99,179,237,0.2); }
+
+    .card-body { display: grid; grid-template-columns: 220px 1fr; }
+
+    /* Image section */
+    .img-section {
+      position: relative;
+      width: 220px; height: 290px;
+      background: linear-gradient(160deg, #0d2a4a, #0b1f3a);
+      border-right: 1px solid var(--border);
+      overflow: hidden; flex-shrink: 0;
+      display: flex; flex-direction: column;
+    }
+    .img-section img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .img-section img.loaded { opacity: 1; }
+    .img-overlay {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.6rem; color: var(--muted); font-size: 0.75rem;
+      background: linear-gradient(160deg, #0d2a4a, #0b1f3a);
+      transition: opacity 0.4s;
+    }
+    .img-overlay.hidden { opacity: 0; pointer-events: none; }
+
+    /* Color palette display */
+    .color-palette {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+    }
+    .palette-emoji {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4.5rem; padding: 1.2rem 0;
+      flex-shrink: 0;
+    }
+    .palette-strips {
+      display: flex; flex-direction: column; flex: 1;
+    }
+    .color-strip {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.68rem; font-weight: 500;
+      color: rgba(255,255,255,0.9);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+      letter-spacing: 0.3px;
+    }
+    .palette-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(0,0,0,0.45);
+      font-size: 0.65rem; color: rgba(255,255,255,0.7);
+      padding: 0.4rem 0.6rem; text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Info section */
+    .info-section { padding: 1.3rem 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; }
+
+    .outfit-name {
+      font-size: 1rem; font-weight: 600; color: #fff; line-height: 1.45;
+    }
+
+    .detail-row {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      font-size: 0.82rem;
+    }
+    .detail-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+    .detail-label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.15rem; }
+    .detail-value { color: #c8d6e8; }
+
+    .reason-box {
+      background: rgba(13,115,119,0.08);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 8px 8px 0;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.81rem; color: #a8bdd4; line-height: 1.55;
+    }
+
+    /* ── Error ── */
+    .error {
+      background: rgba(220,53,69,0.1); border: 1px solid rgba(220,53,69,0.3);
+      border-radius: 10px; padding: 1rem 1.2rem;
+      color: #f87171; font-size: 0.88rem;
+    }
+
+    /* ── Spinner ── */
+    .spinner {
+      display: inline-block;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle; margin-right: 6px;
+    }
+    .spinner-md { width: 28px; height: 28px; border-width: 3px; margin: 0; border-top-color: var(--teal2); border-color: rgba(13,115,119,0.2); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 600px) {
+      .layout { grid-template-columns: 1fr; }
+      .form-panel { position: static; }
+      .card-body { grid-template-columns: 120px 1fr; }
+      .img-section { width: 120px; height: 160px; }
+      .trust-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-logo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Clothes hanger icon -->
+      <path d="M12 3a2 2 0 0 1 2 2c0 .74-.4 1.38-1 1.73V8l8 6H3l8-6V6.73A2 2 0 0 1 12 3z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M3 14h18v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1z" stroke="white" stroke-width="1.5" fill="none"/>
+    </svg>
+  </div>
+  <div class="header-text">
+    <h1>Stylo</h1>
+    <p>Context-Aware Personal Styling Agent</p>
+  </div>
+  <span class="header-badge">● AI Powered</span>
+</header>
+
+<div class="trust-bar">
+  <div class="trust-item"><span>✓</span> Personalised to your profile</div>
+  <div class="trust-item"><span>✓</span> Weather-aware recommendations</div>
+  <div class="trust-item"><span>✓</span> Skin-tone colour matching</div>
+  <div class="trust-item"><span>✓</span> Occasion & social context</div>
+</div>
+
+<div class="page">
+  <div class="layout">
+
+    <!-- Form -->
+    <div class="form-panel">
+      <div class="form-title">Your Style Profile</div>
+
+      <div class="section-label">Event Details</div>
+      <div class="field">
+        <label>Occasion</label>
+        <select id="occasion">
+          <option value="casual">Casual</option>
+          <option value="office">Office</option>
+          <option value="party">Party</option>
+          <option value="business meeting">Business Meeting</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Gender</label>
+        <select id="gender">
+          <option value="female">Female</option>
+          <option value="male">Male</option>
+        </select>
+      </div>
+
+      <div class="section-label">Location & Weather</div>
+      <div class="field">
+        <label>Location</label>
+        <input id="location" type="text" placeholder="e.g. Mumbai, London, Tokyo" />
+      </div>
+      <div class="field">
+        <label>Current Weather</label>
+        <select id="weather_condition">
+          <option value="sunny">☀️  Sunny</option>
+          <option value="hot">🌡️  Hot</option>
+          <option value="warm" selected>🌤️  Warm</option>
+          <option value="mild">⛅  Mild</option>
+          <option value="cloudy">☁️  Cloudy</option>
+          <option value="windy">💨  Windy</option>
+          <option value="rainy">🌧️  Rainy</option>
+          <option value="stormy">⛈️  Stormy</option>
+          <option value="cold">🧊  Cold</option>
+          <option value="snowy">❄️  Snowy</option>
+        </select>
+      </div>
+
+      <div class="section-label">Appearance</div>
+      <div class="field">
+        <label>Skin Tone</label>
+        <input id="skin_tone" type="text" placeholder="e.g. fair, wheatish, dusky, dark" />
+      </div>
+
+      <button class="submit-btn" id="btn" onclick="getRecommendations()">
+        Get My Outfit Recommendations
+      </button>
+    </div>
+
+    <!-- Results -->
+    <div class="results-panel">
+      <div class="results-header">
+        <h2>Outfit Recommendations</h2>
+      </div>
+      <div id="results">
+        <div class="placeholder">
+          <div class="ph-icon">👗</div>
+          <p>Fill in your style profile on the left<br/>and get 3 personalised outfit recommendations<br/>with AI-generated images.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const LABELS      = ["Traditional", "Professional", "Modern Casual"];
+  const BADGE_CLS   = ["badge-traditional", "badge-professional", "badge-casual"];
+  const LABEL_ICONS = ["🪷", "💼", "🌟"];
+  const LABEL_ICONS2 = ["🌸", "👔", ""];
+
+  function shoesEmoji(text) {
+    const t = text.toLowerCase();
+    if (t.includes("heel") || t.includes("stiletto"))                         return "👠";
+    if (t.includes("sandal") || t.includes("slipper"))                        return "🩴";
+    if (t.includes("boot"))                                                    return "👢";
+    if (t.includes("sneaker") || t.includes("sport") || t.includes("runner")) return "👟";
+    if (t.includes("loafer") || t.includes("oxford") || t.includes("formal")) return "👞";
+    if (t.includes("flat") || t.includes("ballet"))                           return "🥿";
+    return "👟";
+  }
+
+  function outfitEmoji(text) {
+    const t = text.toLowerCase();
+    if (t.includes("saree") || t.includes("sari"))          return "🥻";
+    if (t.includes("sherwani") || t.includes("achkan"))     return "🎩";
+    if (t.includes("lehenga") || t.includes("ghagra"))      return "👗";
+    if (t.includes("kurta") || t.includes("kurti"))         return "👘";
+    if (t.includes("track") || t.includes("jogger"))        return "🩳";
+    if (t.includes("t-shirt") || t.includes("tee"))         return "👕";
+    if (t.includes("suit") || t.includes("blazer"))         return "🤵";
+    if (t.includes("dress") || t.includes("gown"))          return "👗";
+    if (t.includes("formal shirt") || t.includes("shirt"))  return "👔";
+    if (t.includes("blouse"))                               return "👚";
+    if (t.includes("jeans") || t.includes("denim"))         return "👖";
+    if (t.includes("jacket") || t.includes("coat"))         return "🧥";
+    if (t.includes("salwar") || t.includes("palazzo"))      return "👘";
+    if (t.includes("trouser") || t.includes("pant"))        return "👖";
+    return "👗";
+  }
+
+  // Map color names to hex values
+  const COLOR_MAP = {
+    red:'#e53e3e', crimson:'#c53030', maroon:'#742a2a',
+    pink:'#ed64a6', blush:'#f9a8d4', rose:'#fb7185', coral:'#f97316',
+    orange:'#ed8936', peach:'#fbd38d', yellow:'#ecc94b', mustard:'#b7791f',
+    gold:'#d4a017', golden:'#d4a017',
+    green:'#38a169', olive:'#6b7280', mint:'#6ee7b7', teal:'#0d9488', emerald:'#059669',
+    blue:'#3b82f6', navy:'#1e3a5f', cobalt:'#1d4ed8', sky:'#7dd3fc', denim:'#3b82f6',
+    purple:'#805ad5', lavender:'#c4b5fd', violet:'#7c3aed', plum:'#6b21a8',
+    white:'#f8fafc', ivory:'#fffff0', cream:'#fef9c3', offwhite:'#f5f5f0',
+    black:'#1a1a1a', charcoal:'#374151', grey:'#9ca3af', gray:'#9ca3af', silver:'#d1d5db',
+    brown:'#92400e', tan:'#d97706', beige:'#e5d3b3', khaki:'#c3a96b', camel:'#c19a6b',
+    nude:'#e8c9a0', champagne:'#f7e7ce', burgundy:'#800020',
+  };
+
+  function extractColors(text) {
+    const t = text.toLowerCase();
+    const found = [];
+    for (const [name, hex] of Object.entries(COLOR_MAP)) {
+      if (t.includes(name) && !found.find(c => c.hex === hex)) {
+        found.push({ name, hex });
+      }
+    }
+    // Always return at least 2 colors
+    if (found.length === 0) found.push({ name: 'style', hex: '#4a5568' }, { name: 'accent', hex: '#718096' });
+    if (found.length === 1) found.push({ name: 'accent', hex: '#718096' });
+    return found.slice(0, 4);
+  }
+
+  // Fixed emojis per category — [traditional, professional, casual]
+  const FEMALE_OUTFIT_EMOJI = ["🥻", "👩‍💼", "👚"];
+  const MALE_OUTFIT_EMOJI   = ["👔", "🧑‍💼", "👕"];
+
+  function categoryEmoji(index, gender) {
+    return gender === "male" ? MALE_OUTFIT_EMOJI[index] : FEMALE_OUTFIT_EMOJI[index];
+  }
+
+  function buildPalette(outfit, index, gender) {
+    const colors  = extractColors(outfit);
+    const primary = colors[0].hex;
+    const emoji   = categoryEmoji(index, gender);
+    const strips  = colors.map(c => `
+      <div class="color-strip" style="background:${c.hex}">${c.name}</div>`).join('');
+    return `
+      <div class="color-palette">
+        <div class="palette-emoji" style="background:${primary}20;border-bottom:1px solid ${primary}40">
+          <span style="filter:drop-shadow(0 2px 8px ${primary}99)">${emoji}</span>
+        </div>
+        <div class="palette-strips">${strips}</div>
+      </div>
+      <div class="palette-label">Colour Palette</div>`;
+  }
+
+  function renderCards(outfits, gender) {
+    // Render cards without src — images loaded sequentially after render
+    return outfits.map((o, i) => `
+        <div class="outfit-card">
+          <div class="card-top">
+            <span class="badge badge-${BADGE_CLS ? BADGE_CLS[i] : i}">${LABEL_ICONS[i]} ${LABEL_ICONS2[i]} ${LABELS[i]}</span>
+          </div>
+          <div class="card-body">
+            <div class="img-section" id="img-wrap-${i}">
+              ${buildPalette(o.outfit, i, gender)}
+            </div>
+            <div class="info-section">
+              <div class="outfit-name">${o.outfit.charAt(0).toUpperCase() + o.outfit.slice(1)}</div>
+              <div class="detail-row">
+                <span class="detail-icon">${shoesEmoji(o.shoes)}</span>
+                <div>
+                  <div class="detail-label">Footwear</div>
+                  <div class="detail-value">${o.shoes.charAt(0).toUpperCase() + o.shoes.slice(1)}</div>
+                </div>
+              </div>
+              <div class="reason-box">${o.reason.charAt(0).toUpperCase() + o.reason.slice(1)}</div>
+            </div>
+          </div>
+        </div>`
+    ).join("");
+  }
+
+  async function getRecommendations() {
+    const btn      = document.getElementById("btn");
+    const results  = document.getElementById("results");
+    const location = document.getElementById("location").value.trim();
+    const skinTone = document.getElementById("skin_tone").value.trim();
+
+    if (!location) { results.innerHTML = '<div class="error">Please enter a location.</div>'; return; }
+    if (!skinTone) { results.innerHTML = '<div class="error">Please enter your skin tone.</div>'; return; }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>Analysing your profile...';
+    results.innerHTML = `
+      <div class="placeholder">
+        <div class="ph-icon"><span class="spinner spinner-md"></span></div>
+        <p style="margin-top:1rem">Crafting your personalised outfits...<br/><span style="font-size:0.78rem;opacity:0.6">This may take a few seconds</span></p>
+      </div>`;
+
+    const payload = {
+      occasion:          document.getElementById("occasion").value,
+      location,
+      weather_condition: document.getElementById("weather_condition").value,
+      skin_tone:         skinTone,
+      gender:            document.getElementById("gender").value,
+    };
+
+    try {
+      const resp = await fetch("/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await resp.json();
+
+      if (!resp.ok) {
+        results.innerHTML = `<div class="error">Error: ${data.detail || "Unknown error"}</div>`;
+        return;
+      }
+
+      results.innerHTML = renderCards(data.outfits, payload.gender);
+
+    } catch (err) {
+      results.innerHTML = `<div class="error">Network error: ${err.message}</div>`;
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = "Get My Outfit Recommendations";
+    }
+  }
+</script>
+</body>
+</html>
